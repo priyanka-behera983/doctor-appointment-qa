@@ -22,3 +22,23 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+# Maven generated files
+target/
+
+# Test reports
+reports/
+test-output/
+
+# Screenshots
+screenshots/
+
+# Database credentials
+src/main/resources/config.properties
+
+# Eclipse settings
+.settings/
+.classpath
+.project
+
+# Log files
+*.log

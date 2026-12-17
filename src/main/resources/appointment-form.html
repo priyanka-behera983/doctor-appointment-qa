@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Doctor Appointment Form</title>
+
+    <style>
+
+        /* Page design */
+        body {
+            font-family: Arial;
+            background-color: #eaf4f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        /* Form box */
+        .container {
+            width: 400px;
+            margin: auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px #cccccc;
+        }
+
+        /* Heading */
+        h2 {
+            text-align: center;
+            color: #087e8b;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+        }
+
+        /* Labels */
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        /* Input fields */
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #cccccc;
+            border-radius: 5px;
+        }
+
+        /* Button */
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background-color: #087e8b;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #055d66;
+        }
+
+        /* Result message */
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Doctor Appointment</h2>
+
+    <p>Book your appointment here</p>
+
+    <form id="appointmentForm">
+
+        <!-- Patient Name -->
+        <label>Patient Name</label>
+        <input type="text"
+               id="patientName"
+               placeholder="Enter patient name"
+               required>
+
+
+        <!-- Email -->
+        <label>Email Address</label>
+        <input type="email"
+               id="email"
+               placeholder="Enter email address"
+               required>
+
+
+        <!-- Phone -->
+        <label>Phone Number</label>
+        <input type="tel"
+               id="phone"
+               placeholder="Enter 10 digit phone number"
+               pattern="[0-9]{10}"
+               maxlength="10"
+               required>
+
+
+        <!-- Doctor -->
+        <label>Select Doctor</label>
+        <select id="doctor" required>
+
+            <option value="">Select Doctor</option>
+            <option value="Cardiologist">Cardiologist</option>
+            <option value="Dermatologist">Dermatologist</option>
+            <option value="Dentist">Dentist</option>
+            <option value="General Physician">General Physician</option>
+
+        </select>
+
+
+        <!-- Appointment Date -->
+        <label>Appointment Date</label>
+        <input type="date"
+               id="date"
+               required>
+
+
+        <!-- Appointment Time -->
+        <label>Appointment Time</label>
+        <select id="time" required>
+
+            <option value="">Select Time</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="11:00 AM">11:00 AM</option>
+            <option value="02:00 PM">02:00 PM</option>
+            <option value="04:00 PM">04:00 PM</option>
+
+        </select>
+
+
+        <!-- Submit Button -->
+        <button type="submit" id="bookAppointment">
+            Book Appointment
+        </button>
+
+    </form>
+
+    <!-- Message -->
+    <div id="message"></div>
+
+</div>
+
+
+<script>
+
+    // Store booked appointments
+    let bookedAppointments = [];
+
+
+    // Get today's date
+    let today = new Date();
+
+    let year = today.getFullYear();
+    let month = String(today.getMonth() + 1).padStart(2, '0');
+    let day = String(today.getDate()).padStart(2, '0');
+
+    let todayDate = year + "-" + month + "-" + day;
+
+
+    // Do not allow past dates
+    document.getElementById("date").min = todayDate;
+
+
+    // Book appointment
+    document.getElementById("appointmentForm")
+    .addEventListener("submit", function(event) {
+
+        // Stop page refresh
+        event.preventDefault();
+
+
+        // Get entered details
+        let name = document.getElementById("patientName").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let phone = document.getElementById("phone").value.trim();
+        let doctor = document.getElementById("doctor").value;
+        let date = document.getElementById("date").value;
+        let time = document.getElementById("time").value;
+
+        let message = document.getElementById("message");
+
+
+        // Check duplicate appointment
+        let appointmentKey = email.toLowerCase() + doctor + date + time;
+
+        if (bookedAppointments.includes(appointmentKey)) {
+
+            message.innerText = "Appointment Already Booked!";
+
+            message.className = "error";
+
+            return;
+        }
+
+
+        // Save appointment
+        bookedAppointments.push(appointmentKey);
+
+
+        // Show success message
+        message.innerText =
+            "Appointment Booked Successfully! Patient: " + name;
+
+        message.className = "success";
+
+    });
+
+</script>
+
+</body>
+</html>
