@@ -5,49 +5,55 @@ import java.util.Properties;
 
 public class ConfigReader {
 
-    // Properties object stores configuration values
     private static Properties properties = new Properties();
 
-    // Load config.properties when the class is first used
     static {
-
         try {
-
             InputStream input = ConfigReader.class
                     .getClassLoader()
                     .getResourceAsStream("config.properties");
 
-            if (input == null) {
-                throw new RuntimeException(
-                    "config.properties file not found");
+            // Load config.properties if available
+            if (input != null) {
+                properties.load(input);
+                input.close();
             }
 
-            properties.load(input);
+            // Environment variables override properties
+            String dbUrl = System.getenv("DB_URL");
+            String dbUsername = System.getenv("DB_USERNAME");
+            String dbPassword = System.getenv("DB_PASSWORD");
+            String dbEnabled = System.getenv("DB_ENABLED");
 
-            input.close();
+            if (dbUrl != null)
+                properties.setProperty("db.url", dbUrl);
+
+            if (dbUsername != null)
+                properties.setProperty("db.username", dbUsername);
+
+            if (dbPassword != null)
+                properties.setProperty("db.password", dbPassword);
+
+            if (dbEnabled != null)
+                properties.setProperty("db.enabled", dbEnabled);
 
         } catch (Exception e) {
-
             throw new RuntimeException(
-                "Unable to load configuration file", e);
+                    "Unable to load configuration file", e);
         }
     }
 
-    // Read any property using its key
     public static String getProperty(String key) {
-
         return properties.getProperty(key);
     }
 
-    // Get application URL
     public static String getApplicationUrl() {
 
         String url = properties.getProperty("app.url");
 
         if (url == null || url.trim().isEmpty()) {
 
-            return ConfigReader.class
-                    .getClassLoader()
+            return ConfigReader.class.getClassLoader()
                     .getResource("appointment-form.html")
                     .toExternalForm();
         }
